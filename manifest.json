@@ -1,0 +1,26 @@
+{
+    "manifest_version": 3,
+    "name": "Crypto Market Pulse",
+    "version": "4.0.0",
+    "description": "Scalper-optimized crypto dashboard with live funding rates, liquidation feed, open interest, long/short ratios, market breadth, scalp signals, position calculator, 12-coin tracker, volatility heatmap, and US economic calendar — all in Pakistan Standard Time",
+    "permissions": [
+        "alarms"
+    ],
+    "host_permissions": [
+        "https://api.binance.com/*",
+        "https://fapi.binance.com/*"
+    ],
+    "action": {
+        "default_popup": "popup/popup.html",
+        "default_icon": {
+            "16": "assets/icon16.png",
+            "48": "assets/icon48.png",
+            "128": "assets/icon128.png"
+        }
+    },
+    "icons": {
+        "16": "assets/icon16.png",
+        "48": "assets/icon48.png",
+        "128": "assets/icon128.png"
+    }
+}

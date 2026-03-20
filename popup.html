@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Market Pulse v4.0</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">MARKET PULSE</span>
+                <span class="badge badge-version">v4.0</span>
+                <span class="badge badge-pkt">PKT</span>
+                <span class="badge badge-scalp" id="scalpScoreBadge" title="Scalp Score">⚡ --</span>
+            </div>
+            <div class="header-right">
+                <div class="pkt-clock" id="pktClock">--:--:--</div>
+                <div class="pkt-date" id="pktDate">Loading...</div>
+            </div>
+        </header>
+
+        <!-- Current Volatility Banner -->
+        <div class="vol-banner" id="volBanner">
+            <div class="vol-banner-left">
+                <span class="vol-banner-label">Current Volatility</span>
+                <span class="vol-banner-value" id="currentVol">--</span>
+                <span class="vol-banner-suffix">/100</span>
+            </div>
+            <div class="vol-banner-right">
+                <div class="vol-bar-track">
+                    <div class="vol-bar-fill" id="volBarFill"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Market Overview Banner -->
+        <div class="market-overview" id="marketOverview">
+            <div class="overview-item">
+                <span class="overview-icon">📈</span>
+                <div class="overview-data">
+                    <span class="overview-value" id="coinsUp">--</span>
+                    <span class="overview-label">Up</span>
+                </div>
+            </div>
+            <div class="overview-divider"></div>
+            <div class="overview-item">
+                <span class="overview-icon">📉</span>
+                <div class="overview-data">
+                    <span class="overview-value down" id="coinsDown">--</span>
+                    <span class="overview-label">Down</span>
+                </div>
+            </div>
+            <div class="overview-divider"></div>
+            <div class="overview-item">
+                <span class="overview-icon">₿</span>
+                <div class="overview-data">
+                    <span class="overview-value" id="btcDominance">--%</span>
+                    <span class="overview-label">BTC Dom.</span>
+                </div>
+            </div>
+            <div class="overview-divider"></div>
+            <div class="overview-item fear-greed-item">
+                <span class="overview-icon" id="fgEmoji">😐</span>
+                <div class="overview-data">
+                    <span class="overview-value" id="fgScore">--</span>
+                    <span class="overview-label" id="fgLabel">Loading</span>
+                </div>
+            </div>
+            <div class="overview-divider"></div>
+            <div class="overview-item breadth-item">
+                <span class="overview-icon">🌊</span>
+                <div class="overview-data">
+                    <span class="overview-value" id="breadthValue">--%</span>
+                    <span class="overview-label" id="breadthLabel">Breadth</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Market Insight -->
+        <div class="insight-banner" id="insightBanner">
+            <span class="insight-text" id="insightText">Loading market insight...</span>
+        </div>
+
+        <!-- Active Sessions -->
+        <section class="card sessions-card">
+            <h3 class="card-title">
+                <span class="card-icon">🌍</span>
+                Active Trading Sessions
+            </h3>
+            <div class="sessions-grid" id="sessionsGrid"></div>
+        </section>
+
+        <!-- Market Strength (BTC + ETH) -->
+        <section class="card strength-card">
+            <h3 class="card-title">
+                <span class="card-icon">💪</span>
+                Market Strength (24h)
+            </h3>
+            <div class="strength-row" id="strengthRow">
+                <div class="strength-coin" id="btcStrength">
+                    <div class="coin-header">
+                        <span class="coin-name">BTC</span>
+                        <span class="coin-price" id="btcPrice">--</span>
+                    </div>
+                    <div class="coin-change" id="btcChange">--%</div>
+                    <div class="strength-meter">
+                        <div class="meter-track">
+                            <div class="meter-fill" id="btcMeterFill"></div>
+                        </div>
+                        <span class="meter-label" id="btcMeterLabel">--</span>
+                    </div>
+                </div>
+                <div class="strength-coin" id="ethStrength">
+                    <div class="coin-header">
+                        <span class="coin-name">ETH</span>
+                        <span class="coin-price" id="ethPrice">--</span>
+                    </div>
+                    <div class="coin-change" id="ethChange">--%</div>
+                    <div class="strength-meter">
+                        <div class="meter-track">
+                            <div class="meter-fill" id="ethMeterFill"></div>
+                        </div>
+                        <span class="meter-label" id="ethMeterLabel">--</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Market Movers -->
+        <section class="card movers-card">
+            <h3 class="card-title">
+                <span class="card-icon">🏆</span>
+                Market Movers (24h)
+            </h3>
+            <div class="movers-row">
+                <div class="movers-col">
+                    <div class="movers-heading gainers-heading">▲ Top Gainers</div>
+                    <div class="movers-list" id="gainersList">
+                        <div class="shimmer-line"></div>
+                        <div class="shimmer-line"></div>
+                        <div class="shimmer-line"></div>
+                    </div>
+                </div>
+                <div class="movers-col">
+                    <div class="movers-heading losers-heading">▼ Top Losers</div>
+                    <div class="movers-list" id="losersList">
+                        <div class="shimmer-line"></div>
+                        <div class="shimmer-line"></div>
+                        <div class="shimmer-line"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tabs -->
+        <nav class="tabs">
+            <button class="tab active" data-tab="scalper">⚡ Scalper</button>
+            <button class="tab" data-tab="scanner">🔍 Scanner</button>
+            <button class="tab" data-tab="coins">📊 Top Coins</button>
+            <button class="tab" data-tab="heatmap">🔥 Heatmap</button>
+            <button class="tab" data-tab="daily">📈 Daily</button>
+            <button class="tab" data-tab="weekly">📅 Weekly</button>
+            <button class="tab" data-tab="calendar">🏛️ Calendar</button>
+        </nav>
+
+        <!-- Tab: Scalper Dashboard -->
+        <section class="tab-pane active" id="tabScalper">
+            <!-- Funding Rates -->
+            <div class="card funding-card">
+                <h3 class="card-title">
+                    <span class="card-icon">💰</span>
+                    Funding Rates
+                    <span class="live-badge">LIVE</span>
+                </h3>
+                <div class="funding-grid" id="fundingGrid">
+                    <div class="shimmer-block"></div>
+                    <div class="shimmer-block"></div>
+                </div>
+                <div class="funding-countdown" id="fundingCountdown">
+                    <span class="countdown-label">Next Funding In:</span>
+                    <span class="countdown-timer" id="fundingTimer">--:--:--</span>
+                </div>
+            </div>
+
+            <!-- Open Interest -->
+            <div class="card">
+                <h3 class="card-title">
+                    <span class="card-icon">📊</span>
+                    Open Interest
+                </h3>
+                <div class="oi-grid" id="oiGrid">
+                    <div class="shimmer-block"></div>
+                </div>
+            </div>
+
+            <!-- Long/Short Ratio -->
+            <div class="card">
+                <h3 class="card-title">
+                    <span class="card-icon">⚖️</span>
+                    Long/Short Ratio
+                </h3>
+                <div class="ls-grid" id="lsGrid">
+                    <div class="shimmer-block"></div>
+                </div>
+            </div>
+
+            <!-- Scalp Signals -->
+            <div class="card">
+                <h3 class="card-title">
+                    <span class="card-icon">🎯</span>
+                    Scalp Signals
+                    <span class="live-badge">LIVE</span>
+                </h3>
+                <div class="signals-list" id="signalsList">
+                    <div class="shimmer-block"></div>
+                    <div class="shimmer-block"></div>
+                </div>
+            </div>
+
+            <!-- Liquidation Feed -->
+            <div class="card">
+                <h3 class="card-title">
+                    <span class="card-icon">💥</span>
+                    Liquidation Feed
+                    <span class="live-badge">LIVE</span>
+                </h3>
+                <div class="liq-feed" id="liqFeed">
+                    <div class="shimmer-block"></div>
+                </div>
+            </div>
+
+            <!-- Micro-Volatility Gauge -->
+            <div class="card">
+                <h3 class="card-title">
+                    <span class="card-icon">🌡️</span>
+                    Micro-Volatility
+                </h3>
+                <div class="micro-vol" id="microVol">
+                    <div class="shimmer-block"></div>
+                </div>
+            </div>
+
+            <!-- Position Calculator -->
+            <div class="card">
+                <h3 class="card-title">
+                    <span class="card-icon">🧮</span>
+                    Position Calculator
+                </h3>
+                <div class="calc-form">
+                    <div class="calc-row">
+                        <label for="calcEntry">Entry Price ($)</label>
+                        <input type="number" id="calcEntry" placeholder="e.g. 70000" step="any">
+                    </div>
+                    <div class="calc-row">
+                        <label for="calcStop">Stop Loss ($)</label>
+                        <input type="number" id="calcStop" placeholder="e.g. 69500" step="any">
+                    </div>
+                    <div class="calc-row">
+                        <label for="calcAccount">Account Size ($)</label>
+                        <input type="number" id="calcAccount" placeholder="e.g. 1000" step="any">
+                    </div>
+                    <div class="calc-row">
+                        <label for="calcRisk">Risk %</label>
+                        <input type="number" id="calcRisk" value="1" min="0.1" max="10" step="0.1" title="Risk Percentage" placeholder="1">
+                    </div>
+                    <button class="calc-btn" id="calcBtn">Calculate Position</button>
+                    <div class="calc-result" id="calcResult"></div>
+                </div>
+            </div>
+
+            <!-- Best Scalping Hours -->
+            <div class="card">
+                <h3 class="card-title">
+                    <span class="card-icon">🕐</span>
+                    Best Scalping Hours (PKT)
+                </h3>
+                <div class="scalp-hours" id="scalpHours"></div>
+            </div>
+        </section>
+
+        <!-- Tab: Scanner -->
+        <section class="tab-pane" id="tabScanner">
+            <!-- Opportunity Alerts -->
+            <div class="card">
+                <h3 class="card-title">
+                    <span class="card-icon">🎯</span>
+                    Top Opportunities
+                    <span class="live-badge">LIVE</span>
+                </h3>
+                <div class="opp-alerts" id="oppAlerts">
+                    <div class="shimmer-block"></div>
+                    <div class="shimmer-block"></div>
+                </div>
+            </div>
+
+            <!-- Sector Filter + Sort -->
+            <div class="card">
+                <h3 class="card-title">
+                    <span class="card-icon">🔍</span>
+                    Futures Scanner
+                    <span class="scanner-count" id="scannerCount">--</span>
+                </h3>
+                <div class="scanner-controls">
+                    <div class="sector-filter" id="sectorFilter"></div>
+                    <div class="sort-controls">
+                        <span class="sort-label">Sort:</span>
+                        <button class="sort-btn active" data-sort="score">🎯 Score</button>
+                        <button class="sort-btn" data-sort="funding">💰 Funding</button>
+                        <button class="sort-btn" data-sort="change">📈 Trend (15m)</button>
+                        <button class="sort-btn" data-sort="volume">📊 Volume</button>
+                    </div>
+                </div>
+                <div class="scanner-table" id="scannerTable">
+                    <div class="shimmer-block"></div>
+                    <div class="shimmer-block"></div>
+                    <div class="shimmer-block"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab: Top Coins -->
+        <section class="tab-pane" id="tabCoins">
+            <div class="card">
+                <h3 class="card-title">
+                    <span class="card-icon">💰</span>
+                    Top 12 Cryptocurrencies
+                </h3>
+                <p class="card-subtitle">Live prices from Binance. Auto-refreshes every 30s.</p>
+                <div class="coins-list" id="coinsList">
+                    <div class="shimmer-block"></div>
+                    <div class="shimmer-block"></div>
+                    <div class="shimmer-block"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab: Hourly Heatmap -->
+        <section class="tab-pane" id="tabHeatmap">
+            <div class="card">
+                <h3 class="card-title">
+                    <span class="card-icon">🔥</span>
+                    Hourly Volatility (PKT)
+                </h3>
+                <p class="card-subtitle">Darker = higher historical volatility. All times in Pakistan Standard Time.</p>
+                <div class="heatmap-grid" id="heatmapGrid"></div>
+                <div class="heatmap-legend">
+                    <span class="legend-label">Low</span>
+                    <div class="legend-bar"></div>
+                    <span class="legend-label">Extreme</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab: Daily Patterns -->
+        <section class="tab-pane" id="tabDaily">
+            <div class="card">
+                <h3 class="card-title">
+                    <span class="card-icon">📊</span>
+                    Day-of-Week Volatility
+                </h3>
+                <p class="card-subtitle">Historical volatility by day of the week.</p>
+                <div class="daily-chart" id="dailyChart"></div>
+            </div>
+        </section>
+
+        <!-- Tab: Weekly Patterns -->
+        <section class="tab-pane" id="tabWeekly">
+            <div class="card">
+                <h3 class="card-title">
+                    <span class="card-icon">📅</span>
+                    Week-of-Month Patterns
+                </h3>
+                <p class="card-subtitle">Volatility tends to cluster around key economic data releases.</p>
+                <div class="weekly-list" id="weeklyList"></div>
+            </div>
+            <div class="card" id="todayOutlookCard">
+                <h3 class="card-title">
+                    <span class="card-icon">📍</span>
+                    Today's Outlook
+                </h3>
+                <div class="today-outlook" id="todayOutlook"></div>
+            </div>
+        </section>
+
+        <!-- Tab: Economic Calendar -->
+        <section class="tab-pane" id="tabCalendar">
+            <div class="card">
+                <h3 class="card-title">
+                    <span class="card-icon">🏛️</span>
+                    Economic & Crypto Events
+                </h3>
+                <p class="card-subtitle">Major market-moving events in Pakistan Time (PKT). <span
+                        class="impact-dot high"></span> High Impact <span class="impact-dot medium"></span> Medium</p>
+                <div class="calendar-filter" id="calendarFilter">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="fed">🏛️ Fed</button>
+                    <button class="filter-btn" data-filter="inflation">📊 CPI/PPI</button>
+                    <button class="filter-btn" data-filter="employment">👷 Jobs</button>
+                    <button class="filter-btn" data-filter="economy">📈 GDP</button>
+                    <button class="filter-btn" data-filter="housing">🏠 Housing</button>
+                    <button class="filter-btn" data-filter="consumer">🛒 Consumer</button>
+                    <button class="filter-btn" data-filter="crypto">₿ Crypto</button>
+                </div>
+                <div class="events-list" id="eventsList"></div>
+            </div>
+        </section>
+
+        <!-- Today's Events Snippet -->
+        <section class="card today-events-card" id="todayEventsCard">
+            <h3 class="card-title">
+                <span class="card-icon">⚠️</span>
+                Today's Events
+            </h3>
+            <div class="today-events-list" id="todayEventsList"></div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-left">
+                <span class="status-dot" id="statusDot"></span>
+                <span class="footer-text" id="lastUpdated">Fetching data...</span>
+            </div>
+            <div class="footer-right">
+                <span class="footer-text">Crypto Market Pulse v4.0</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../lib/volatility-engine.js?v=4.0"></script>
+    <script src="../lib/economic-calendar.js?v=4.0"></script>
+    <script src="../lib/market-data.js?v=4.0"></script>
+    <script src="../lib/futures-data.js?v=4.0"></script>
+    <script src="../lib/scalping-engine.js?v=4.0"></script>
+    <script src="../lib/futures-scanner.js?v=4.0"></script>
+    <script src="popup.js?v=4.0"></script>
+</body>
+
+</html>
